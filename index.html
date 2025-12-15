@@ -1,0 +1,701 @@
+<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grand Final Exam - Radiology Technician</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <style>
+        body {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 30px rgba(234, 179, 8, 0.4); }
+            50% { box-shadow: 0 0 60px rgba(234, 179, 8, 0.8); }
+        }
+        
+        @keyframes trophy {
+            0%, 100% { transform: rotate(-5deg); }
+            50% { transform: rotate(5deg); }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease-out;
+        }
+        
+        .slide-in {
+            animation: slideIn 0.4s ease-out;
+        }
+        
+        .pulse-once {
+            animation: pulse 0.3s ease-out;
+        }
+        
+        .glow-effect {
+            animation: glow 2s ease-in-out infinite;
+        }
+        
+        .trophy-animation {
+            animation: trophy 1s ease-in-out infinite;
+        }
+        
+        .option-button {
+            transition: all 0.3s ease;
+        }
+        
+        .option-button:hover:not(:disabled) {
+            transform: translateX(8px);
+        }
+        
+        .correct-answer {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            border-color: #059669;
+            color: white;
+        }
+        
+        .incorrect-answer {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            border-color: #dc2626;
+            color: white;
+        }
+        
+        .progress-bar {
+            transition: width 0.3s ease;
+        }
+        
+        .category-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .physics-badge {
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            color: white;
+        }
+        
+        .pathology-badge {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            color: white;
+        }
+        
+        .safety-badge {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+        }
+        
+        .anatomy-badge {
+            background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+            color: white;
+        }
+        
+        .contrast-badge {
+            background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+            color: white;
+        }
+    </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full">
+  <div id="app-wrapper" class="h-full w-full overflow-auto">
+   <div class="min-h-full" style="background: linear-gradient(135deg, #eab308 0%, #ca8a04 100%);"><!-- Welcome Screen -->
+    <div id="welcomeScreen" class="flex items-center justify-center min-h-full px-4 py-12">
+     <div class="bg-white rounded-3xl shadow-2xl p-8 max-w-3xl w-full fade-in">
+      <div class="text-center">
+       <div class="text-8xl mb-6 trophy-animation">
+        🏆
+       </div>
+       <h1 id="mainTitle" class="text-5xl font-bold mb-2" style="color: #eab308;">Grand Final Exam</h1>
+       <p id="examName" class="text-3xl font-semibold mb-2" style="color: #ca8a04;">Radiology Technician</p>
+       <p id="subtitle" class="text-xl mb-8 text-gray-600">Comprehensive Assessment - All Modules</p>
+       <div class="bg-gradient-to-r from-yellow-50 to-amber-50 rounded-2xl p-6 mb-8">
+        <h2 class="text-2xl font-semibold mb-4" style="color: #eab308;">📋 Final Exam Details</h2>
+        <div class="space-y-3 text-left">
+         <p class="text-lg"><span class="font-semibold">📝 Total Questions:</span> 150 (Most Important Topics)</p>
+         <p class="text-lg"><span class="font-semibold">🔵 Physics &amp; Image Production:</span> 30 questions</p>
+         <p class="text-lg"><span class="font-semibold">🔴 Pathology &amp; Advanced Imaging:</span> 30 questions</p>
+         <p class="text-lg"><span class="font-semibold">🟢 Safety &amp; Professional Practice:</span> 30 questions</p>
+         <p class="text-lg"><span class="font-semibold">🟣 Anatomy &amp; Clinical Procedures:</span> 30 questions</p>
+         <p class="text-lg"><span class="font-semibold">🟠 Contrast Media &amp; Patient Care:</span> 30 questions</p>
+         <p class="text-lg"><span class="font-semibold">⏱️ Time:</span> Self-paced</p>
+         <p class="text-lg"><span class="font-semibold">✅ Passing Score:</span> 70% (105/150)</p>
+        </div>
+       </div>
+       <div class="bg-gradient-to-r from-amber-100 to-yellow-100 rounded-xl p-4 mb-6 border-2 border-yellow-600">
+        <p class="text-lg font-semibold text-yellow-900">🌟 This is your ultimate comprehensive test! 🌟</p>
+        <p class="text-sm text-yellow-800 mt-2">Pass this exam to prove mastery of all radiology technician concepts!</p>
+       </div><button onclick="startQuiz()" class="w-full text-white font-bold py-5 px-8 rounded-xl text-2xl shadow-lg hover:shadow-xl transition-all duration-300 pulse-once glow-effect" style="background: linear-gradient(135deg, #eab308 0%, #ca8a04 100%);"> Begin Final Exam 🚀 </button>
+      </div>
+     </div>
+    </div><!-- Quiz Screen -->
+    <div id="quizScreen" class="hidden px-4 py-8">
+     <div class="max-w-4xl mx-auto"><!-- Progress Bar -->
+      <div class="bg-white rounded-2xl shadow-lg p-6 mb-6 fade-in">
+       <div class="flex justify-between items-center mb-3">
+        <div><span class="font-semibold text-lg" style="color: #eab308;">Progress</span> <span id="categoryBadge" class="ml-3 category-badge"></span>
+        </div><span class="font-bold text-lg" style="color: #ca8a04;"><span id="currentQ">1</span> / 150</span>
+       </div>
+       <div class="w-full bg-gray-200 rounded-full h-4 overflow-hidden">
+        <div id="progressBar" class="progress-bar h-4 rounded-full" style="background: linear-gradient(135deg, #eab308 0%, #ca8a04 100%); width: 0.67%;"></div>
+       </div>
+       <div class="grid grid-cols-2 md:grid-cols-5 gap-2 mt-3 text-xs font-semibold"><span class="text-blue-600">🔵 Physics: <span id="physicsCount">0</span>/30</span> <span class="text-red-600">🔴 Pathology: <span id="pathologyCount">0</span>/30</span> <span class="text-green-600">🟢 Safety: <span id="safetyCount">0</span>/30</span> <span class="text-purple-600">🟣 Anatomy: <span id="anatomyCount">0</span>/30</span> <span class="text-orange-600">🟠 Contrast: <span id="contrastCount">0</span>/30</span>
+       </div>
+      </div><!-- Question Card -->
+      <div class="bg-white rounded-2xl shadow-2xl p-8 mb-6 slide-in">
+       <div class="mb-6"><span class="inline-block px-4 py-2 rounded-full text-sm font-semibold mb-4" style="background: linear-gradient(135deg, #eab308 0%, #ca8a04 100%); color: white;"> Question <span id="questionNum">1</span> </span>
+        <h2 id="questionText" class="text-2xl font-bold" style="color: #1f2937;">Question will appear here</h2>
+       </div>
+       <div id="optionsContainer" class="space-y-4"><!-- Options will be inserted here -->
+       </div>
+       <div id="feedback" class="hidden mt-6 p-4 rounded-xl"></div><button id="nextBtn" onclick="nextQuestion()" class="hidden mt-6 w-full text-white font-bold py-4 px-8 rounded-xl text-lg shadow-lg hover:shadow-xl transition-all duration-300" style="background: linear-gradient(135deg, #eab308 0%, #ca8a04 100%);"> Next Question → </button>
+      </div>
+     </div>
+    </div><!-- Results Screen -->
+    <div id="resultsScreen" class="hidden px-4 py-12">
+     <div class="max-w-5xl mx-auto">
+      <div class="bg-white rounded-3xl shadow-2xl p-8 fade-in">
+       <div class="text-center mb-8">
+        <div id="resultEmoji" class="text-9xl mb-6">
+         🏆
+        </div>
+        <h1 class="text-5xl font-bold mb-4" style="color: #eab308;">Final Exam Complete!</h1>
+        <div class="text-7xl font-bold mb-6" style="color: #ca8a04;">
+         <span id="finalScore">0</span>/150
+        </div>
+        <div class="text-3xl mb-8" style="color: #eab308;">
+         <span id="percentage">0</span>%
+        </div>
+       </div>
+       <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+        <div class="bg-green-50 rounded-2xl p-6 text-center">
+         <div class="text-5xl mb-2">
+          ✅
+         </div>
+         <div class="text-4xl font-bold text-green-600" id="correctCount">
+          0
+         </div>
+         <div class="text-gray-600 font-semibold">
+          Correct
+         </div>
+        </div>
+        <div class="bg-red-50 rounded-2xl p-6 text-center">
+         <div class="text-5xl mb-2">
+          ❌
+         </div>
+         <div class="text-4xl font-bold text-red-600" id="incorrectCount">
+          0
+         </div>
+         <div class="text-gray-600 font-semibold">
+          Incorrect
+         </div>
+        </div>
+        <div class="bg-yellow-50 rounded-2xl p-6 text-center">
+         <div class="text-5xl mb-2">
+          📊
+         </div>
+         <div class="text-4xl font-bold" style="color: #ca8a04;" id="resultStatus">
+          Pass
+         </div>
+         <div class="text-gray-600 font-semibold">
+          Status
+         </div>
+        </div>
+       </div><!-- Category Breakdown -->
+       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+        <div class="bg-gradient-to-r from-blue-50 to-blue-100 rounded-2xl p-6">
+         <h3 class="text-xl font-bold text-blue-800 mb-3">🔵 Physics &amp; Image Production</h3>
+         <div class="text-3xl font-bold text-blue-600">
+          <span id="physicsScore">0</span>/30
+         </div>
+         <div class="text-lg text-blue-700 mt-2">
+          <span id="physicsPercentage">0</span>%
+         </div>
+        </div>
+        <div class="bg-gradient-to-r from-red-50 to-red-100 rounded-2xl p-6">
+         <h3 class="text-xl font-bold text-red-800 mb-3">🔴 Pathology &amp; Advanced Imaging</h3>
+         <div class="text-3xl font-bold text-red-600">
+          <span id="pathologyScore">0</span>/30
+         </div>
+         <div class="text-lg text-red-700 mt-2">
+          <span id="pathologyPercentage">0</span>%
+         </div>
+        </div>
+        <div class="bg-gradient-to-r from-green-50 to-green-100 rounded-2xl p-6">
+         <h3 class="text-xl font-bold text-green-800 mb-3">🟢 Safety &amp; Professional Practice</h3>
+         <div class="text-3xl font-bold text-green-600">
+          <span id="safetyScore">0</span>/30
+         </div>
+         <div class="text-lg text-green-700 mt-2">
+          <span id="safetyPercentage">0</span>%
+         </div>
+        </div>
+        <div class="bg-gradient-to-r from-purple-50 to-purple-100 rounded-2xl p-6">
+         <h3 class="text-xl font-bold text-purple-800 mb-3">🟣 Anatomy &amp; Clinical Procedures</h3>
+         <div class="text-3xl font-bold text-purple-600">
+          <span id="anatomyScore">0</span>/30
+         </div>
+         <div class="text-lg text-purple-700 mt-2">
+          <span id="anatomyPercentage">0</span>%
+         </div>
+        </div>
+        <div class="bg-gradient-to-r from-orange-50 to-orange-100 rounded-2xl p-6">
+         <h3 class="text-xl font-bold text-orange-800 mb-3">🟠 Contrast Media &amp; Patient Care</h3>
+         <div class="text-3xl font-bold text-orange-600">
+          <span id="contrastScore">0</span>/30
+         </div>
+         <div class="text-lg text-orange-700 mt-2">
+          <span id="contrastPercentage">0</span>%
+         </div>
+        </div>
+        <div class="bg-gradient-to-r from-yellow-50 to-yellow-100 rounded-2xl p-6 flex items-center justify-center">
+         <div class="text-center">
+          <div class="text-6xl mb-2">
+           🎯
+          </div>
+          <div class="text-lg font-bold text-yellow-800">
+           Overall Performance
+          </div>
+          <div class="text-2xl font-bold text-yellow-600 mt-2">
+           <span id="overallPercentage">0</span>%
+          </div>
+         </div>
+        </div>
+       </div><!-- Answer Key -->
+       <div class="bg-gradient-to-r from-yellow-50 to-amber-50 rounded-2xl p-6 mb-8">
+        <h2 class="text-2xl font-bold mb-6 text-center" style="color: #eab308;">📝 Complete Answer Key</h2>
+        <div id="answerKey" class="grid grid-cols-3 sm:grid-cols-5 md:grid-cols-6 gap-3"><!-- Answer key will be inserted here -->
+        </div>
+       </div><button onclick="restartQuiz()" class="w-full text-white font-bold py-5 px-8 rounded-xl text-2xl shadow-lg hover:shadow-xl transition-all duration-300" style="background: linear-gradient(135deg, #eab308 0%, #ca8a04 100%);"> Retake Final Exam 🔄 </button>
+      </div>
+     </div>
+    </div><!-- Footer -->
+    <div class="text-center py-8 px-4">
+     <p id="creatorText" class="text-white text-lg font-semibold drop-shadow-lg">Created by Soumya Prakash Sarangi, Radiographer, VIMSAR Burla</p>
+    </div>
+   </div>
+  </div>
+  <script>
+        const defaultConfig = {
+            main_title: "Grand Final Exam",
+            exam_name: "Radiology Technician",
+            subtitle: "Comprehensive Assessment - All Modules",
+            creator_text: "Created by Soumya Prakash Sarangi, Radiographer, VIMSAR Burla"
+        };
+
+        // Categories: P=Physics(30), A=Pathology(30), S=Safety(30), N=Anatomy(30), C=Contrast(30)
+        const questions = [
+            // PHYSICS & IMAGE PRODUCTION (30 questions)
+            { q: "What is the unit of absorbed radiation dose?", options: ["Roentgen", "Gray (Gy)", "Sievert", "Becquerel"], answer: 1, category: 'P' },
+            { q: "What is the relationship between kVp and beam penetration?", options: ["Inverse", "Direct - higher kVp = more penetration", "No relationship", "Exponential"], answer: 1, category: 'P' },
+            { q: "What effect does increasing mAs have on image density?", options: ["Decreases", "Increases proportionally", "No effect", "Decreases contrast"], answer: 1, category: 'P' },
+            { q: "What is the heel effect?", options: ["Grid artifact", "Non-uniform beam intensity (cathode more intense)", "Patient motion", "Scatter"], answer: 1, category: 'P' },
+            { q: "What does OID stand for?", options: ["Optimal Image Density", "Object-to-Image Distance", "Output Intensity Distribution", "Overall Image Detail"], answer: 1, category: 'P' },
+            { q: "How does increasing OID affect magnification?", options: ["Decreases", "Increases", "No effect", "Inverts"], answer: 1, category: 'P' },
+            { q: "What is the purpose of filtration in X-ray beam?", options: ["Increase intensity", "Remove low-energy photons (reduce patient dose)", "Increase scatter", "Decrease contrast"], answer: 1, category: 'P' },
+            { q: "What is the minimum total filtration for equipment >70 kVp?", options: ["1.5 mm Al", "2.5 mm Al equivalent", "5 mm Al", "10 mm Al"], answer: 1, category: 'P' },
+            { q: "What is the inverse square law formula?", options: ["I₁/I₂ = D₁/D₂", "I₁/I₂ = (D₂/D₁)²", "I₁ × D₁ = I₂ × D₂", "I = kVp × mAs"], answer: 1, category: 'P' },
+            { q: "What happens to intensity if SID is doubled?", options: ["Doubles", "Decreases to 1/4", "Halves", "Quadruples"], answer: 1, category: 'P' },
+            { q: "What is spatial resolution measured in?", options: ["Gray levels", "Line pairs per millimeter (lp/mm)", "Pixels", "Contrast ratio"], answer: 1, category: 'P' },
+            { q: "What is quantum mottle?", options: ["Grid artifact", "Grainy appearance from insufficient photons", "Motion blur", "Geometric distortion"], answer: 1, category: 'P' },
+            { q: "What grid ratio is most common for general radiography?", options: ["5:1", "8:1 to 12:1", "16:1", "20:1"], answer: 1, category: 'P' },
+            { q: "What is the primary purpose of a grid?", options: ["Magnify image", "Reduce scatter radiation reaching detector", "Increase density", "Improve contrast"], answer: 1, category: 'P' },
+            { q: "What is the Bucky factor?", options: ["Grid magnification", "mAs increase needed when using grid", "kVp adjustment", "SID ratio"], answer: 1, category: 'P' },
+            { q: "What is recorded detail affected by?", options: ["kVp only", "Motion, focal spot size, OID, SID, receptor resolution", "mAs only", "Filtration"], answer: 1, category: 'P' },
+            { q: "What focal spot size provides better detail?", options: ["Large", "Small (0.6 mm better than 1.2 mm)", "Both equal", "Doesn't matter"], answer: 1, category: 'P' },
+            { q: "What is geometric unsharpness (penumbra)?", options: ["Patient motion", "Blurring at edges from focal spot size", "Grid lines", "Scatter"], answer: 1, category: 'P' },
+            { q: "What is distortion in radiography?", options: ["Blur from motion", "Misrepresentation of size/shape", "Quantum mottle", "Grid cutoff"], answer: 1, category: 'P' },
+            { q: "What causes size distortion (magnification)?", options: ["Motion", "Increased OID or decreased SID", "High kVp", "Grid use"], answer: 1, category: 'P' },
+            { q: "What is characteristic radiation?", options: ["From target", "From inner shell electron transitions in target", "Primary beam", "Scatter"], answer: 1, category: 'P' },
+            { q: "What is Bremsstrahlung radiation?", options: ["Scatter", "Braking radiation from electron deceleration in target", "Characteristic", "Leakage"], answer: 1, category: 'P' },
+            { q: "What percentage of X-ray tube energy becomes X-rays?", options: ["50%", "Less than 1% (99%+ is heat)", "25%", "75%"], answer: 1, category: 'P' },
+            { q: "What is anode angle typically?", options: ["45°", "7-20° (commonly 12°)", "90°", "0°"], answer: 1, category: 'P' },
+            { q: "What is the purpose of tube housing?", options: ["Cool tube", "Radiation shielding and electrical insulation", "Filter beam", "Focus beam"], answer: 1, category: 'P' },
+            { q: "What cools the X-ray tube?", options: ["Air only", "Oil surrounding tube, tube heat capacity", "Water", "Nothing"], answer: 1, category: 'P' },
+            { q: "What is automatic exposure control (AEC)?", options: ["Manual timer", "Device that terminates exposure at preset density", "kVp selector", "mA control"], answer: 1, category: 'P' },
+            { q: "Where should AEC detector be positioned?", options: ["Anywhere", "Under anatomy of interest", "Edge of field", "Outside field"], answer: 1, category: 'P' },
+            { q: "What happens if anatomy is not over AEC detector?", options: ["Perfect exposure", "Overexposure or underexposure", "No image", "Better contrast"], answer: 1, category: 'P' },
+            { q: "What is the 15% rule in radiography?", options: ["SID change", "Increase kVp 15% = double density (halve mAs)", "Grid ratio", "Filtration"], answer: 1, category: 'P' },
+
+            // PATHOLOGY & ADVANCED IMAGING (30 questions)
+            { q: "What is pneumonia on chest X-ray?", options: ["Black lung", "Opacity/consolidation in lung", "Rib fracture", "Normal finding"], answer: 1, category: 'A' },
+            { q: "What is pneumothorax?", options: ["Lung consolidation", "Air in pleural space (collapsed lung)", "Fluid in pleural space", "Lung tumor"], answer: 1, category: 'A' },
+            { q: "What is pleural effusion?", options: ["Air in pleura", "Fluid accumulation in pleural space", "Lung collapse", "Rib fracture"], answer: 1, category: 'A' },
+            { q: "What is a classic fracture pattern in child abuse?", options: ["Simple fracture", "Multiple fractures at different healing stages", "No fractures", "Single arm fracture"], answer: 1, category: 'A' },
+            { q: "What is Colles fracture?", options: ["Hip fracture", "Distal radius fracture with dorsal displacement", "Skull fracture", "Clavicle fracture"], answer: 1, category: 'A' },
+            { q: "What is osteoporosis?", options: ["Bone infection", "Decreased bone density", "Bone tumor", "Bone growth"], answer: 1, category: 'A' },
+            { q: "What imaging modality uses magnetic fields?", options: ["CT", "MRI", "X-ray", "Ultrasound"], answer: 1, category: 'A' },
+            { q: "What is the unit of magnetic field strength in MRI?", options: ["Gray", "Tesla (T)", "Sievert", "Hertz"], answer: 1, category: 'A' },
+            { q: "What is a contraindication for MRI?", options: ["Pregnancy", "Cardiac pacemaker (older non-MR conditional)", "Claustrophobia", "Obesity"], answer: 1, category: 'A' },
+            { q: "What is T1-weighted MRI best for?", options: ["Fluid", "Anatomy and fat", "Bone", "Air"], answer: 1, category: 'A' },
+            { q: "What is T2-weighted MRI best for?", options: ["Fat", "Fluid and pathology (appears bright)", "Bone", "Air"], answer: 1, category: 'A' },
+            { q: "What does CT stand for?", options: ["Complete Tomography", "Computed Tomography", "Contrast Therapy", "Clinical Testing"], answer: 1, category: 'A' },
+            { q: "What does CT measure?", options: ["Magnetic properties", "X-ray attenuation (density)", "Sound waves", "Radiation emission"], answer: 1, category: 'A' },
+            { q: "What is the CT number for water?", options: ["-1000 HU", "0 HU (Hounsfield Units)", "+1000 HU", "+500 HU"], answer: 1, category: 'A' },
+            { q: "What is the CT number for air?", options: ["0 HU", "-1000 HU", "+1000 HU", "-500 HU"], answer: 1, category: 'A' },
+            { q: "What is window width in CT?", options: ["Image size", "Range of HU displayed (contrast)", "Magnification", "Slice thickness"], answer: 1, category: 'A' },
+            { q: "What is window level in CT?", options: ["Slice number", "Center HU value (brightness)", "Magnification", "Contrast"], answer: 1, category: 'A' },
+            { q: "What does ultrasound use for imaging?", options: ["X-rays", "High-frequency sound waves", "Magnetic fields", "Radioactive isotopes"], answer: 1, category: 'A' },
+            { q: "What is hyperechoic on ultrasound?", options: ["Dark/black", "Bright/white (strong echoes)", "Gray", "No signal"], answer: 1, category: 'A' },
+            { q: "What is anechoic on ultrasound?", options: ["Bright", "Black (no echoes, fluid)", "Gray", "White"], answer: 1, category: 'A' },
+            { q: "What does nuclear medicine imaging detect?", options: ["X-ray absorption", "Gamma rays from internal radiopharmaceuticals", "Sound waves", "Magnetic resonance"], answer: 1, category: 'A' },
+            { q: "What is a PET scan used for?", options: ["Bone fractures", "Metabolic activity (cancer, brain, heart)", "Pregnancy", "Dental imaging"], answer: 1, category: 'A' },
+            { q: "What radiopharmaceutical is used in PET?", options: ["Iodine", "FDG (Fluorodeoxyglucose)", "Barium", "Gadolinium"], answer: 1, category: 'A' },
+            { q: "What is mammography used for?", options: ["Lung imaging", "Breast imaging and cancer screening", "Abdominal imaging", "Brain imaging"], answer: 1, category: 'A' },
+            { q: "What is a DEXA scan used for?", options: ["Cancer detection", "Bone mineral density measurement", "Heart imaging", "Lung capacity"], answer: 1, category: 'A' },
+            { q: "What is fluoroscopy?", options: ["Static X-ray", "Real-time dynamic X-ray imaging", "MRI technique", "Ultrasound"], answer: 1, category: 'A' },
+            { q: "What is an ERCP?", options: ["Heart procedure", "Endoscopic Retrograde Cholangiopancreatography (bile duct imaging)", "Lung test", "Brain scan"], answer: 1, category: 'A' },
+            { q: "What is cardiac catheterization?", options: ["Brain test", "Invasive procedure to visualize heart vessels", "Lung function test", "Kidney test"], answer: 1, category: 'A' },
+            { q: "What are the axial planes of the body?", options: ["Front to back", "Transverse/horizontal (divides upper/lower)", "Side to side", "Diagonal"], answer: 1, category: 'A' },
+            { q: "What is the sagittal plane?", options: ["Horizontal", "Vertical plane dividing left and right", "Frontal", "Oblique"], answer: 1, category: 'A' },
+
+            // SAFETY & PROFESSIONAL PRACTICE (30 questions)
+            { q: "What are the three principles of radiation protection?", options: ["Time, distance, shielding", "Speed, accuracy, safety", "kVp, mAs, SID", "Dose, exposure, contamination"], answer: 0, category: 'S' },
+            { q: "What is ALARA principle?", options: ["Always Leave Area Rapidly After", "As Low As Reasonably Achievable", "All Lead Aprons Required Always", "Avoid Long And Repeated Acquisition"], answer: 1, category: 'S' },
+            { q: "What is the dose limit for occupational workers per year?", options: ["1 mSv", "50 mSv (whole body)", "100 mSv", "500 mSv"], answer: 1, category: 'S' },
+            { q: "What is the dose limit for pregnant workers per pregnancy?", options: ["50 mSv", "5 mSv to embryo/fetus", "1 mSv", "No limit"], answer: 1, category: 'S' },
+            { q: "What is the dose limit for general public per year?", options: ["50 mSv", "1 mSv", "5 mSv", "10 mSv"], answer: 1, category: 'S' },
+            { q: "What does a dosimeter measure?", options: ["Temperature", "Radiation exposure to personnel", "Patient dose", "X-ray output"], answer: 1, category: 'S' },
+            { q: "Where should dosimeter badge be worn?", options: ["Pocket", "Collar level outside lead apron", "Wrist", "Ankle"], answer: 1, category: 'S' },
+            { q: "What is the primary protective barrier?", options: ["Floor", "Wall/barrier where primary beam strikes", "Door", "Ceiling"], answer: 1, category: 'S' },
+            { q: "What thickness of lead is typical for aprons?", options: ["0.1 mm", "0.5 mm Pb equivalent", "2.0 mm", "5.0 mm"], answer: 1, category: 'S' },
+            { q: "What is gonadal shielding used for?", options: ["Reduce scatter", "Protect reproductive organs when not in imaging field", "Improve image quality", "Reduce exposure time"], answer: 1, category: 'S' },
+            { q: "When can gonadal shielding be omitted?", options: ["Never", "When it would obscure anatomy of interest", "Always use it", "Only for adults"], answer: 1, category: 'S' },
+            { q: "What is collimation?", options: ["Grid use", "Restricting beam size to area of interest", "Patient positioning", "kVp selection"], answer: 1, category: 'S' },
+            { q: "How does collimation affect patient dose?", options: ["Increases dose", "Decreases dose to patient", "No effect", "Doubles dose"], answer: 1, category: 'S' },
+            { q: "What is the 10-day rule (outdated but historical)?", options: ["Image storage", "Schedule exams in first 10 days of menstrual cycle", "Equipment testing", "Film processing"], answer: 1, category: 'S' },
+            { q: "What is informed consent?", options: ["Verbal agreement", "Patient understanding and agreement after explanation of risks/benefits", "Doctor's permission", "No consent needed"], answer: 1, category: 'S' },
+            { q: "What is patient confidentiality protected by?", options: ["State law only", "HIPAA (Health Insurance Portability and Accountability Act)", "Hospital policy only", "Not protected"], answer: 1, category: 'S' },
+            { q: "What information can be shared without patient consent?", options: ["Any information", "Only what's necessary for treatment/payment/operations", "Social media posts", "Everything to family"], answer: 1, category: 'S' },
+            { q: "What is assault in legal terms?", options: ["Actual physical contact", "Threat of harm causing fear", "Negligence", "Malpractice"], answer: 1, category: 'S' },
+            { q: "What is battery in legal terms?", options: ["Threat only", "Unauthorized physical contact", "Negligence", "Documentation error"], answer: 1, category: 'S' },
+            { q: "What is negligence?", options: ["Intentional harm", "Failure to exercise reasonable care", "Assault", "Battery"], answer: 1, category: 'S' },
+            { q: "What is malpractice?", options: ["Any mistake", "Professional negligence", "Documentation error", "Equipment failure"], answer: 1, category: 'S' },
+            { q: "What is respondeat superior?", options: ["Patient rights", "Employer liable for employee actions", "Doctor's orders", "Equipment standards"], answer: 1, category: 'S' },
+            { q: "What is the purpose of incident reporting?", options: ["Blame staff", "Document and analyze events to improve safety", "Punish errors", "Legal protection only"], answer: 1, category: 'S' },
+            { q: "What should be done if you make an error?", options: ["Hide it", "Report immediately, document, inform supervisor", "Blame others", "Ignore if minor"], answer: 1, category: 'S' },
+            { q: "What is standard precautions?", options: ["Universal precautions only", "Basic infection control for all patients", "Only for infectious patients", "Gloves only"], answer: 1, category: 'S' },
+            { q: "When should hands be washed?", options: ["Once per day", "Before and after each patient contact", "Only when visibly soiled", "Not necessary with gloves"], answer: 1, category: 'S' },
+            { q: "What is contact precautions for?", options: ["Airborne diseases", "Infections spread by touch (MRSA, C. diff)", "Droplet diseases", "All patients"], answer: 1, category: 'S' },
+            { q: "What is droplet precautions for?", options: ["Contact diseases", "Large droplet transmission (influenza, pertussis)", "Airborne diseases", "All patients"], answer: 1, category: 'S' },
+            { q: "What is airborne precautions for?", options: ["Contact diseases", "Diseases spread by small airborne particles (TB, measles, chickenpox)", "Droplet diseases", "All patients"], answer: 1, category: 'S' },
+            { q: "What PPE is required for airborne precautions?", options: ["Surgical mask", "N95 respirator", "Gloves only", "No PPE"], answer: 1, category: 'S' },
+
+            // ANATOMY & CLINICAL PROCEDURES (30 questions)
+            { q: "At what vertebral level is the xiphoid process?", options: ["T5", "T10", "L1", "L3"], answer: 1, category: 'N' },
+            { q: "At what vertebral level is the iliac crest?", options: ["T12", "L2", "L4-L5", "S1"], answer: 2, category: 'N' },
+            { q: "What is the first cervical vertebra called?", options: ["Axis", "Atlas", "Prominens", "Cervix"], answer: 1, category: 'N' },
+            { q: "How many true ribs are there?", options: ["5", "7 (ribs 1-7)", "10", "12"], answer: 1, category: 'N' },
+            { q: "How many floating ribs are there?", options: ["2 (ribs 11-12)", "3", "5", "7"], answer: 0, category: 'N' },
+            { q: "At what level does the trachea bifurcate?", options: ["T2", "T4-T5 (carina)", "T10", "L1"], answer: 1, category: 'N' },
+            { q: "Which kidney is normally lower?", options: ["Left", "Right (due to liver)", "Same level", "Varies"], answer: 1, category: 'N' },
+            { q: "What are the parts of the small intestine?", options: ["Cecum, colon, rectum", "Duodenum, jejunum, ileum", "Fundus, body, pylorus", "Cardiac, body, antrum"], answer: 1, category: 'N' },
+            { q: "What are the chambers of the heart?", options: ["Two atria and two ventricles", "Three chambers", "Four ventricles", "One chamber"], answer: 0, category: 'N' },
+            { q: "How many lobes does the right lung have?", options: ["1", "2", "3 (superior, middle, inferior)", "4"], answer: 2, category: 'N' },
+            { q: "What is normal respiratory rate in adults?", options: ["8-10/min", "12-20 breaths/min", "30-40/min", "50-60/min"], answer: 1, category: 'N' },
+            { q: "What is normal adult heart rate?", options: ["40-50 bpm", "60-100 bpm", "120-140 bpm", "150-180 bpm"], answer: 1, category: 'N' },
+            { q: "What is normal blood pressure?", options: ["90/60 mmHg", "120/80 mmHg", "160/100 mmHg", "180/120 mmHg"], answer: 1, category: 'N' },
+            { q: "What is normal body temperature?", options: ["35°C", "37°C (98.6°F)", "39°C", "41°C"], answer: 1, category: 'N' },
+            { q: "What is the function of hemoglobin?", options: ["Clot blood", "Carry oxygen in RBCs", "Fight infection", "Produce antibodies"], answer: 1, category: 'N' },
+            { q: "What is hypoxia?", options: ["High oxygen", "Low oxygen in tissues", "High CO2", "Normal oxygen"], answer: 1, category: 'N' },
+            { q: "What is shock?", options: ["Electric injury", "Inadequate tissue perfusion", "Head injury", "Fracture"], answer: 1, category: 'N' },
+            { q: "What gauge needle for IV contrast?", options: ["25 gauge", "22 gauge", "18-20 gauge", "14 gauge"], answer: 2, category: 'N' },
+            { q: "What is contrast extravasation?", options: ["Normal", "Contrast leaking into tissue", "Allergic reaction", "Renal failure"], answer: 1, category: 'N' },
+            { q: "What is barium contraindicated for?", options: ["All GI studies", "Suspected perforation", "Upper GI only", "Never contraindicated"], answer: 1, category: 'N' },
+            { q: "What is the recovery position?", options: ["Supine", "Prone", "Lateral (side-lying)", "Sitting"], answer: 2, category: 'N' },
+            { q: "What is CPR compression ratio for adults?", options: ["15:2", "30:2 compressions to ventilations", "5:1", "10:1"], answer: 1, category: 'N' },
+            { q: "What is CPR compression depth for adults?", options: ["1 inch", "2 inches (5 cm)", "4 inches", "6 inches"], answer: 1, category: 'N' },
+            { q: "What is CPR compression rate?", options: ["60/min", "100-120 per minute", "150/min", "200/min"], answer: 1, category: 'N' },
+            { q: "What are the ABCs of emergency care?", options: ["Alert, Blood, Conscious", "Airway, Breathing, Circulation", "Assess, Bandage, Clean", "Any Basic Care"], answer: 1, category: 'N' },
+            { q: "What is proper patient identification?", options: ["Room number", "Two identifiers: name and DOB/ID number", "Chart only", "Assume correct"], answer: 1, category: 'N' },
+            { q: "What is proper needle disposal?", options: ["Recap first", "Sharps container immediately", "Regular trash", "Reuse if clean"], answer: 1, category: 'N' },
+            { q: "What is normal oxygen saturation?", options: ["70-80%", "95-100%", "60-70%", "50%"], answer: 1, category: 'N' },
+            { q: "What is arthrography?", options: ["Bone scan", "Contrast imaging of joint", "Muscle test", "Nerve test"], answer: 1, category: 'N' },
+            { q: "What is myelography?", options: ["Muscle imaging", "Contrast imaging of spinal canal", "Brain PET", "Bone scan"], answer: 1, category: 'N' },
+
+            // CONTRAST MEDIA & PATIENT CARE (30 questions)
+            { q: "What are the two main types of iodinated contrast?", options: ["Positive/negative", "Ionic and non-ionic", "Water/oil", "High/low"], answer: 1, category: 'C' },
+            { q: "Which contrast type has fewer reactions?", options: ["Ionic", "Non-ionic (LOCM)", "Both equal", "Oil-based"], answer: 1, category: 'C' },
+            { q: "What is the most common mild contrast reaction?", options: ["Anaphylaxis", "Nausea, warmth, metallic taste", "Cardiac arrest", "Renal failure"], answer: 1, category: 'C' },
+            { q: "What is first-line treatment for anaphylaxis?", options: ["Aspirin", "Epinephrine 0.1-0.3 mg IM", "Antibiotics", "Nothing"], answer: 1, category: 'C' },
+            { q: "What is contrast-induced nephropathy?", options: ["Liver damage", "Kidney damage from contrast", "Heart damage", "Brain damage"], answer: 1, category: 'C' },
+            { q: "What creatinine level increases CIN risk?", options: ["<0.5", ">1.5 mg/dL or eGFR <30", "<1.0", "Any level"], answer: 1, category: 'C' },
+            { q: "Best CIN prevention?", options: ["Fasting", "IV hydration (saline)", "Antibiotics", "Diuretics"], answer: 1, category: 'C' },
+            { q: "Which medication held after contrast?", options: ["Aspirin", "Metformin (48 hours)", "Antibiotics", "Vitamins"], answer: 1, category: 'C' },
+            { q: "Why hold metformin after contrast?", options: ["No reason", "Risk of lactic acidosis if kidney impaired", "Allergy", "Interaction"], answer: 1, category: 'C' },
+            { q: "When is water-soluble contrast preferred?", options: ["Always", "Suspected GI perforation", "All upper GI", "Never"], answer: 1, category: 'C' },
+            { q: "What is gadolinium used for?", options: ["X-ray", "MRI contrast", "CT only", "Ultrasound"], answer: 1, category: 'C' },
+            { q: "What should be checked before IV contrast?", options: ["Nothing", "Creatinine, allergies, medications, consent", "Name only", "Age only"], answer: 1, category: 'C' },
+            { q: "What is therapeutic communication?", options: ["Giving advice", "Patient-centered empathetic interaction", "Jokes", "Avoiding talk"], answer: 1, category: 'C' },
+            { q: "What is active listening?", options: ["Interrupting", "Full attention, eye contact, reflecting", "Looking at phone", "Talking over"], answer: 1, category: 'C' },
+            { q: "What is open-ended questioning?", options: ["Yes/no questions", "Questions requiring detailed responses", "Multiple choice", "No questions"], answer: 1, category: 'C' },
+            { q: "What is cultural competence?", options: ["Ignoring differences", "Understanding and respecting diverse practices", "One approach", "Avoiding cultures"], answer: 1, category: 'C' },
+            { q: "How address language barriers?", options: ["Speak louder", "Qualified interpreter, visual aids", "Give up", "Ignore"], answer: 1, category: 'C' },
+            { q: "How explain procedure to child?", options: ["Medical terms", "Simple age-appropriate language, demonstrate", "Don't explain", "Parents only"], answer: 1, category: 'C' },
+            { q: "How calm anxious child?", options: ["Force", "Calm voice, distraction, parent presence", "Ignore", "Yell"], answer: 1, category: 'C' },
+            { q: "How speak to hearing-impaired patient?", options: ["Yell", "Face patient, speak clearly, reduce noise", "Turn away", "Whisper"], answer: 1, category: 'C' },
+            { q: "What is patient autonomy?", options: ["Doctor decides", "Patient's right to make own decisions", "Family decides", "Tech decides"], answer: 1, category: 'C' },
+            { q: "Response to patient refusal?", options: ["Force", "Respect, notify physician, document", "Ignore", "Threaten"], answer: 1, category: 'C' },
+            { q: "What is professional boundary?", options: ["Be friends", "Maintain therapeutic relationship", "Share problems", "Date patients"], answer: 1, category: 'C' },
+            { q: "What does 'hyper-' mean?", options: ["Below", "Above/excessive", "Equal", "Before"], answer: 1, category: 'C' },
+            { q: "What does '-itis' mean?", options: ["Removal", "Inflammation", "Enlargement", "Pain"], answer: 1, category: 'C' },
+            { q: "What does '-ectomy' mean?", options: ["Inflammation", "Surgical removal", "Examination", "Incision"], answer: 1, category: 'C' },
+            { q: "What does 'anterior' mean?", options: ["Back", "Front", "Side", "Middle"], answer: 1, category: 'C' },
+            { q: "What is the 15% rule?", options: ["SID change", "Increase kVp 15% doubles density", "Grid ratio", "Time"], answer: 1, category: 'C' },
+            { q: "What causes motion artifact?", options: ["Sharp image", "Blurred image from movement", "Quantum mottle", "Grid lines"], answer: 1, category: 'C' },
+            { q: "What is quantum mottle?", options: ["Overexposure", "Grainy from insufficient photons", "Grid problem", "Motion"], answer: 1, category: 'C' }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+        let userAnswers = [];
+        let physicsScore = 0, pathologyScore = 0, safetyScore = 0, anatomyScore = 0, contrastScore = 0;
+        let physicsAnswered = 0, pathologyAnswered = 0, safetyAnswered = 0, anatomyAnswered = 0, contrastAnswered = 0;
+
+        async function onConfigChange(config) {
+            const mainTitle = document.getElementById('mainTitle');
+            const examName = document.getElementById('examName');
+            const subtitle = document.getElementById('subtitle');
+            const creatorText = document.getElementById('creatorText');
+            
+            if (mainTitle) {
+                mainTitle.textContent = config.main_title || defaultConfig.main_title;
+            }
+            if (examName) {
+                examName.textContent = config.exam_name || defaultConfig.exam_name;
+            }
+            if (subtitle) {
+                subtitle.textContent = config.subtitle || defaultConfig.subtitle;
+            }
+            if (creatorText) {
+                creatorText.textContent = config.creator_text || defaultConfig.creator_text;
+            }
+        }
+
+        function startQuiz() {
+            document.getElementById('welcomeScreen').classList.add('hidden');
+            document.getElementById('quizScreen').classList.remove('hidden');
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            const q = questions[currentQuestion];
+            document.getElementById('questionNum').textContent = currentQuestion + 1;
+            document.getElementById('currentQ').textContent = currentQuestion + 1;
+            document.getElementById('questionText').textContent = q.q;
+            document.getElementById('progressBar').style.width = ((currentQuestion + 1) / questions.length * 100) + '%';
+            
+            // Update category badge
+            const categoryBadge = document.getElementById('categoryBadge');
+            const badges = {
+                'P': { text: '🔵 Physics', class: 'physics-badge' },
+                'A': { text: '🔴 Pathology', class: 'pathology-badge' },
+                'S': { text: '🟢 Safety', class: 'safety-badge' },
+                'N': { text: '🟣 Anatomy', class: 'anatomy-badge' },
+                'C': { text: '🟠 Contrast', class: 'contrast-badge' }
+            };
+            categoryBadge.textContent = badges[q.category].text;
+            categoryBadge.className = 'category-badge ' + badges[q.category].class;
+            
+            // Update counters
+            document.getElementById('physicsCount').textContent = physicsAnswered;
+            document.getElementById('pathologyCount').textContent = pathologyAnswered;
+            document.getElementById('safetyCount').textContent = safetyAnswered;
+            document.getElementById('anatomyCount').textContent = anatomyAnswered;
+            document.getElementById('contrastCount').textContent = contrastAnswered;
+            
+            const optionsContainer = document.getElementById('optionsContainer');
+            optionsContainer.innerHTML = '';
+            
+            q.options.forEach((option, index) => {
+                const button = document.createElement('button');
+                button.className = 'option-button w-full text-left p-4 rounded-xl border-2 border-gray-200 hover:border-yellow-400 transition-all duration-300 font-semibold text-lg';
+                button.innerHTML = `<span class="inline-block w-8 h-8 rounded-full text-white text-center leading-8 mr-3" style="background: linear-gradient(135deg, #eab308 0%, #ca8a04 100%);">${String.fromCharCode(65 + index)}</span>${option}`;
+                button.onclick = () => selectAnswer(index, button);
+                optionsContainer.appendChild(button);
+            });
+            
+            document.getElementById('feedback').classList.add('hidden');
+            document.getElementById('nextBtn').classList.add('hidden');
+        }
+
+        function selectAnswer(selected, button) {
+            const q = questions[currentQuestion];
+            const optionsContainer = document.getElementById('optionsContainer');
+            const buttons = optionsContainer.querySelectorAll('button');
+            
+            buttons.forEach(btn => btn.disabled = true);
+            
+            userAnswers[currentQuestion] = selected;
+            
+            // Update category scores
+            const isCorrect = selected === q.answer;
+            switch(q.category) {
+                case 'P': 
+                    physicsAnswered++; 
+                    if (isCorrect) physicsScore++; 
+                    break;
+                case 'A': 
+                    pathologyAnswered++; 
+                    if (isCorrect) pathologyScore++; 
+                    break;
+                case 'S': 
+                    safetyAnswered++; 
+                    if (isCorrect) safetyScore++; 
+                    break;
+                case 'N': 
+                    anatomyAnswered++; 
+                    if (isCorrect) anatomyScore++; 
+                    break;
+                case 'C': 
+                    contrastAnswered++; 
+                    if (isCorrect) contrastScore++; 
+                    break;
+            }
+            
+            if (isCorrect) {
+                score++;
+                button.classList.add('correct-answer');
+                button.classList.remove('border-gray-200');
+                showFeedback('✅ Correct! Excellent!', 'bg-green-100 text-green-800');
+            } else {
+                button.classList.add('incorrect-answer');
+                button.classList.remove('border-gray-200');
+                buttons[q.answer].classList.add('correct-answer');
+                buttons[q.answer].classList.remove('border-gray-200');
+                showFeedback('❌ Incorrect. The correct answer is highlighted in green.', 'bg-red-100 text-red-800');
+            }
+            
+            document.getElementById('nextBtn').classList.remove('hidden');
+        }
+
+        function showFeedback(message, className) {
+            const feedback = document.getElementById('feedback');
+            feedback.textContent = message;
+            feedback.className = 'mt-6 p-4 rounded-xl font-semibold ' + className;
+            feedback.classList.remove('hidden');
+        }
+
+        function nextQuestion() {
+            currentQuestion++;
+            if (currentQuestion < questions.length) {
+                loadQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function showResults() {
+            document.getElementById('quizScreen').classList.add('hidden');
+            document.getElementById('resultsScreen').classList.remove('hidden');
+            
+            const percentage = Math.round((score / questions.length) * 100);
+            const passed = percentage >= 70;
+            
+            document.getElementById('finalScore').textContent = score;
+            document.getElementById('percentage').textContent = percentage;
+            document.getElementById('correctCount').textContent = score;
+            document.getElementById('incorrectCount').textContent = questions.length - score;
+            document.getElementById('resultStatus').textContent = passed ? 'PASS ✅' : 'FAIL ❌';
+            document.getElementById('resultEmoji').textContent = passed ? '🏆' : '📚';
+            document.getElementById('overallPercentage').textContent = percentage;
+            
+            // Category scores
+            document.getElementById('physicsScore').textContent = physicsScore;
+            document.getElementById('physicsPercentage').textContent = Math.round((physicsScore / 30) * 100);
+            
+            document.getElementById('pathologyScore').textContent = pathologyScore;
+            document.getElementById('pathologyPercentage').textContent = Math.round((pathologyScore / 30) * 100);
+            
+            document.getElementById('safetyScore').textContent = safetyScore;
+            document.getElementById('safetyPercentage').textContent = Math.round((safetyScore / 30) * 100);
+            
+            document.getElementById('anatomyScore').textContent = anatomyScore;
+            document.getElementById('anatomyPercentage').textContent = Math.round((anatomyScore / 30) * 100);
+            
+            document.getElementById('contrastScore').textContent = contrastScore;
+            document.getElementById('contrastPercentage').textContent = Math.round((contrastScore / 30) * 100);
+            
+            const answerKey = document.getElementById('answerKey');
+            answerKey.innerHTML = '';
+            
+            const categoryEmojis = { 'P': '🔵', 'A': '🔴', 'S': '🟢', 'N': '🟣', 'C': '🟠' };
+            
+            questions.forEach((q, index) => {
+                const userAnswer = userAnswers[index];
+                const isCorrect = userAnswer === q.answer;
+                
+                const answerDiv = document.createElement('div');
+                answerDiv.className = `p-3 rounded-lg text-center font-bold ${isCorrect ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'}`;
+                answerDiv.innerHTML = `
+                    <div class="text-xs mb-1">${categoryEmojis[q.category]}</div>
+                    <div class="text-sm mb-1">Q${index + 1}</div>
+                    <div class="text-lg">${String.fromCharCode(65 + q.answer)}</div>
+                `;
+                answerKey.appendChild(answerDiv);
+            });
+        }
+
+        function restartQuiz() {
+            currentQuestion = 0;
+            score = 0;
+            userAnswers = [];
+            physicsScore = 0;
+            pathologyScore = 0;
+            safetyScore = 0;
+            anatomyScore = 0;
+            contrastScore = 0;
+            physicsAnswered = 0;
+            pathologyAnswered = 0;
+            safetyAnswered = 0;
+            anatomyAnswered = 0;
+            contrastAnswered = 0;
+            document.getElementById('resultsScreen').classList.add('hidden');
+            document.getElementById('welcomeScreen').classList.remove('hidden');
+        }
+
+        if (window.elementSdk) {
+            window.elementSdk.init({
+                defaultConfig: defaultConfig,
+                onConfigChange: onConfigChange,
+                mapToCapabilities: (config) => ({
+                    recolorables: [],
+                    borderables: [],
+                    fontEditable: undefined,
+                    fontSizeable: undefined
+                }),
+                mapToEditPanelValues: (config) => new Map([
+                    ["main_title", config.main_title || defaultConfig.main_title],
+                    ["exam_name", config.exam_name || defaultConfig.exam_name],
+                    ["subtitle", config.subtitle || defaultConfig.subtitle],
+                    ["creator_text", config.creator_text || defaultConfig.creator_text]
+                ])
+            });
+        }
+
+        onConfigChange(defaultConfig);
+    </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9ae7065bd437a834',t:'MTc2NTgxMzA3NC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
